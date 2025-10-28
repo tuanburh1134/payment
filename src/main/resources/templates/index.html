@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="vi" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="fragments/common :: head"></head>
+<head th:replace="~{fragments/common :: head}"></head>
 <body class="d-flex flex-column min-vh-100">
 
 <!-- Header (fragment Thymeleaf, giữ nguyên điều hướng) -->
-<header th:replace="fragments/common :: header"></header>
+<header th:replace="~{fragments/common :: header}"></header>
 
 <!-- CSS cục bộ: để trong body để không phải sửa fragment head -->
 <style>
@@ -94,8 +94,8 @@
         z-index: 3;
     }
 
-    /* Ẩn menu trong navbar, chỉ giữ logo (nếu bạn muốn) */
-    .navbar-nav { display: none !important; }
+    /* KHÔNG ẩn navbar nữa để sidebar/menu hoạt động đúng */
+    /* .navbar-nav { display: none !important; }  --> loại bỏ rule này */
 
     /* Responsive */
     @media (max-width: 768px) {
@@ -115,29 +115,27 @@
         <h2 class="fw-bold mb-3">Chào mừng đến hệ thống quản lý Salon1CTW</h2>
 
         <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
-            <a class="btn btn-primary shadow" th:href="@{/services}">
+            <a class="btn btn-primary shadow" href="/services" th:href="@{/services}">
                 <i class="fa-solid fa-scissors me-2"></i> Quản lý dịch vụ
             </a>
 
-            <a class="btn btn-outline-light shadow" th:href="@{/productusage}">
+            <a class="btn btn-outline-light shadow" href="/productusage" th:href="@{/productusage}">
                 <i class="fa-solid fa-boxes-stacked me-2"></i> Quản lý sản phẩm sử dụng
             </a>
 
-            <a class="btn btn-outline-warning shadow" th:href="@{/employees}">
+            <a class="btn btn-outline-warning shadow" href="/employees" th:href="@{/employees}">
                 <i class="fa-solid fa-user-tie me-2"></i> Quản lý nhân viên
             </a>
 
-            <a class="btn btn-outline-success shadow" th:href="@{/customers}">
+            <a class="btn btn-outline-success shadow" href="/customers" th:href="@{/customers}">
                 <i class="fa-solid fa-user-group me-2"></i> Quản lý khách hàng
             </a>
 
-
-            <a class="btn btn-outline-danger shadow" th:href="@{/payments}">
+            <a class="btn btn-outline-danger shadow" href="/payments" th:href="@{/payments}">
                 <i class="fa-solid fa-credit-card me-2"></i> Quản lý thanh toán
             </a>
 
-
-            <a class="btn btn-outline-info shadow" th:href="@{/bookings}">
+            <a class="btn btn-outline-info shadow" href="/bookings" th:href="@{/bookings}">
                 <i class="fa-solid fa-calendar-check me-2"></i> Đặt lịch
             </a>
         </div>
@@ -146,8 +144,8 @@
 </main>
 
 <!-- Footer & scripts (fragment Thymeleaf) -->
-<footer th:replace="fragments/common :: footer"></footer>
-<div th:replace="fragments/common :: scripts"></div>
+<footer th:replace="~{fragments/common :: footer}"></footer>
+<div th:replace="~{fragments/common :: scripts}"></div>
 
 </body>
 </html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/common :: head}">
+    <title th:text="${pageTitle}">Tạo thanh toán</title>
+</head>
+<body>
+<nav th:replace="~{fragments/common :: navigation}"></nav>
+
+<main>
+    <div class="container py-4">
+        <h3 class="mb-3" th:text="${pageTitle}">Tạo thanh toán</h3>
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <form th:action="@{/payments}" th:object="${form}" method="post" class="row g-3">
+
+                    <!-- Chọn Đặt lịch -->
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Đặt lịch</label>
+                        <select class="form-select" th:field="*{bookingId}" required>
+                            <option disabled selected value="">-- Chọn đặt lịch --</option>
+                            <option th:each="b : ${bookings}" th:value="${b.id}"
+                                    th:text="${(b.bookingCode != null ? b.bookingCode : (b.code != null ? b.code : 'BK-' + b.id)) + ' - ' + (b.customer != null ? b.customer.name : '-') }">
+                            </option>
+                        </select>
+                        <div class="form-text">
+                            <a th:href="@{/bookings}" target="_blank">Xem/Quản lý đặt lịch &raquo;</a>
+                        </div>
+                        <div class="text-danger small" th:if="${#fields.hasErrors('bookingId')}"
+                             th:errors="*{bookingId}"></div>
+                    </div>
+
+                    <!-- Khuyến mãi -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Khuyến mãi</label>
+                        <select class="form-select" th:field="*{promotionId}">
+                            <option th:value="${null}">-- Không áp dụng --</option>
+                            <option th:each="p : ${promotions}" th:value="${p.id}"
+                                    th:text="${p.code + ' - ' + p.name + ' (' + p.percent + '%)'}"></option>
+                        </select>
+                        <div class="form-text">
+                            <a th:href="@{/promotions}" target="_blank">Xem/Thêm khuyến mãi &raquo;</a>
+                        </div>
+                    </div>
+
+                    <!-- PTTT -->
+                    <div class="col-md-3">
+                        <label class="form-label fw-semibold">Phương thức thanh toán</label>
+                        <select class="form-select" th:field="*{method}" required>
+                            <option disabled selected value="">-- Chọn phương thức --</option>
+                            <option th:each="m : ${methods}" th:value="${m}" th:text="${m}"></option>
+                        </select>
+                    </div>
+
+                    <!-- Ngày giờ thanh toán -->
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Ngày giờ thanh toán</label>
+                        <input class="form-control" type="datetime-local" th:field="*{paidAt}">
+                    </div>
+
+                    <!-- Nút -->
+                    <div class="col-12 d-flex gap-2 mt-3">
+                        <button class="btn btn-salon" type="submit">
+                            <i class="fa-solid fa-floppy-disk me-1"></i>Lưu
+                        </button>
+                        <a class="btn btn-outline-secondary" th:href="@{/payments}">
+                            <i class="fa-solid fa-arrow-left me-1"></i>Hủy
+                        </a>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            Lưu ý: Dịch vụ & sản phẩm sẽ được lấy tự động từ <strong>Đặt lịch</strong>, không cần chọn lại ở đây.
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/common :: footer}"></footer>
+<div th:replace="~{fragments/common :: scripts}"></div>
+</body>
+</html>

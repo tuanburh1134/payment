@@ -82,7 +82,6 @@
         .footer__home { background-color: #d3d3d3; text-align: center; padding: 15px 0; color: #000; }
 
         /* ---------- FORCE VISIBLE (bật lại tất cả khi bị rule khác ẩn) ---------- */
-        /* Header/Sidebar/Footer luôn hiển thị */
         .home__header,
         .menu,
         .menu-items,
@@ -96,7 +95,7 @@
         /* Section trong trang (nếu dùng) mặc định hiển thị */
         .content-section { display: block !important; }
 
-        /* Nếu từng có rule .navbar-nav{display:none!important;} ở nơi khác → vô hiệu hoá ở đây */
+        /* Nếu nơi khác có .navbar-nav{display:none!important;} → bật lại ở đây */
         .navbar-nav { display: flex !important; }
     </style>
 </th:block>
@@ -125,35 +124,36 @@
                             <i class="bi bi-list"></i> <span>Menu</span>
                         </a>
 
-                        <a th:href="@{/}" th:classappend="${uri == '/'} ? ' active' : ''">
+                        <a href="/" th:href="@{/}" th:classappend="${uri == '/'} ? ' active' : ''">
                             <i class="bi bi-house-door"></i><span>Trang chủ</span>
                         </a>
 
-                        <a th:href="@{/services}" th:classappend="${#strings.startsWith(uri, '/services')} ? ' active' : ''">
+                        <a href="/services" th:href="@{/services}" th:classappend="${#strings.startsWith(uri, '/services')} ? ' active' : ''">
                             <i class="bi bi-person-check"></i><span>Dịch vụ</span>
                         </a>
 
-                        <a th:href="@{/productusage}" th:classappend="${#strings.startsWith(uri, '/productusage')} ? ' active' : ''">
+                        <a href="/productusage" th:href="@{/productusage}" th:classappend="${#strings.startsWith(uri, '/productusage')} ? ' active' : ''">
                             <i class="bi bi-people-fill"></i><span>Sản phẩm sử dụng</span>
                         </a>
 
-                        <a th:href="@{/employees}" th:classappend="${#strings.startsWith(uri, '/employees')} ? ' active' : ''">
+                        <a href="/employees" th:href="@{/employees}" th:classappend="${#strings.startsWith(uri, '/employees')} ? ' active' : ''">
                             <i class="bi bi-clock-history"></i><span>Nhân viên</span>
                         </a>
 
-                        <a th:href="@{/customers}" th:classappend="${#strings.startsWith(uri, '/customers')} ? ' active' : ''">
+                        <a href="/customers" th:href="@{/customers}" th:classappend="${#strings.startsWith(uri, '/customers')} ? ' active' : ''">
                             <i class="bi bi-gear"></i><span>Khách hàng</span>
                         </a>
 
-                        <a th:href="@{/bookings}" th:classappend="${#strings.startsWith(uri, '/bookings')} ? ' active' : ''">
+                        <a href="/bookings" th:href="@{/bookings}" th:classappend="${#strings.startsWith(uri, '/bookings')} ? ' active' : ''">
                             <i class="bi bi-calendar-check"></i><span>Đặt lịch</span>
                         </a>
 
-                        <a th:href="@{/promotions}" th:classappend="${#strings.startsWith(uri, '/promotions')} ? ' active' : ''">
+                        <a href="/promotions" th:href="@{/promotions}" th:classappend="${#strings.startsWith(uri, '/promotions')} ? ' active' : ''">
                             <i class="bi bi-gift"></i><span>Khuyến mãi</span>
                         </a>
 
-                        <a th:href="@{/payments}" th:classappend="${#strings.startsWith(uri, '/payments')} ? ' active' : ''">
+                        <!-- SỬA Ở ĐÂY: dùng /payments -->
+                        <a href="/payments" th:href="@{/payments}" th:classappend="${#strings.startsWith(uri, '/payments')} ? ' active' : ''">
                             <i class="bi bi-credit-card-2-front"></i><span>Thanh toán</span>
                         </a>
                     </div>
